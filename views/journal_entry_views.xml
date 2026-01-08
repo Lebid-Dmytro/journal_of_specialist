@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View для записів -->
+    <record id="view_journal_entry_tree" model="ir.ui.view">
+        <field name="name">journal.entry.tree</field>
+        <field name="model">journal.entry</field>
+        <field name="arch" type="xml">
+            <tree string="Записи журналу" decoration-muted="specialist_id != user.id">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="specialist_id"/>
+                <field name="content" widget="text"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View для записів -->
+    <record id="view_journal_entry_form" model="ir.ui.view">
+        <field name="name">journal.entry.form</field>
+        <field name="model">journal.entry</field>
+        <field name="arch" type="xml">
+            <form string="Запис журналу">
+                <header>
+                    <button name="%(action_journal_entry_window)d" 
+                            string="Назад до списку" 
+                            type="action" 
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="specialist_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Зміст запису">
+                            <field name="content" widget="html" placeholder="Введіть текст запису..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View для записів -->
+    <record id="view_journal_entry_search" model="ir.ui.view">
+        <field name="name">journal.entry.search</field>
+        <field name="model">journal.entry</field>
+        <field name="arch" type="xml">
+            <search string="Пошук записів">
+                <field name="partner_id"/>
+                <field name="specialist_id"/>
+                <field name="content"/>
+                <filter string="Мої записи" name="my_entries" domain="[('specialist_id', '=', uid)]"/>
+                <filter string="Сьогодні" name="today" domain="[('date', '>=', datetime.datetime.now().replace(hour=0, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <group expand="0" string="Групування">
+                    <filter string="По клієнту" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="По спеціалісту" name="group_by_specialist" context="{'group_by': 'specialist_id'}"/>
+                    <filter string="По даті" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action для записів -->
+    <record id="action_journal_entry_window" model="ir.actions.act_window">
+        <field name="name">Записи журналу</field>
+        <field name="res_model">journal.entry</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Створіть перший запис журналу
+            </p>
+            <p>
+                Записи журналу зберігають історію взаємодії з клієнтами.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu для записів -->
+    <menuitem id="menu_journal_entry"
+              name="Записи журналу"
+              action="action_journal_entry_window"
+              parent="contacts.menu_contacts"
+              sequence="90"/>
+</odoo>

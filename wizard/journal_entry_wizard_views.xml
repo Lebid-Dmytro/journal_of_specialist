@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View для Wizard -->
+    <record id="view_journal_entry_wizard_form" model="ir.ui.view">
+        <field name="name">journal.entry.wizard.form</field>
+        <field name="model">journal.entry.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Створити запис журналу">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="template_ids" widget="many2many_tags" 
+                                   options="{'no_create': True}" 
+                                   placeholder="Виберіть шаблони..."/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content" widget="html" nolabel="1" 
+                               placeholder="Текст запису або виберіть шаблони вище..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Створити запис" 
+                            name="action_create_entry" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button string="Відміна" 
+                            class="btn-secondary" 
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action для Wizard -->
+    <record id="action_journal_entry_wizard" model="ir.actions.act_window">
+        <field name="name">Створити запис журналу</field>
+        <field name="res_model">journal.entry.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

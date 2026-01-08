@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View для шаблонів -->
+    <record id="view_journal_template_tree" model="ir.ui.view">
+        <field name="name">journal.template.tree</field>
+        <field name="model">journal.template</field>
+        <field name="arch" type="xml">
+            <tree string="Шаблони записів">
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View для шаблонів -->
+    <record id="view_journal_template_form" model="ir.ui.view">
+        <field name="name">journal.template.form</field>
+        <field name="model">journal.template</field>
+        <field name="arch" type="xml">
+            <form string="Шаблон запису">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content" widget="html" placeholder="Введіть текст шаблону..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View для шаблонів -->
+    <record id="view_journal_template_search" model="ir.ui.view">
+        <field name="name">journal.template.search</field>
+        <field name="model">journal.template</field>
+        <field name="arch" type="xml">
+            <search string="Пошук шаблонів">
+                <field name="name"/>
+                <filter string="Активні" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Неактивні" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action для шаблонів -->
+    <record id="action_journal_template" model="ir.actions.act_window">
+        <field name="name">Шаблони записів</field>
+        <field name="res_model">journal.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Створіть перший шаблон
+            </p>
+            <p>
+                Шаблони дозволяють швидко створювати записи журналу,
+                використовуючи попередньо підготовлений текст.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu для шаблонів (тільки для адміністраторів) -->
+    <menuitem id="menu_journal_template"
+              name="Шаблони записів"
+              action="action_journal_template"
+              parent="contacts.menu_contacts"
+              groups="journal_of_specialist.group_journal_admin"
+              sequence="100"/>
+</odoo>
